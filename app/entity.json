@@ -1,5 +1,54 @@
 {
-  "name": "item",
-  "title": "Сформуйте командою: node tools/variant.mjs ПРІЗВИЩЕ --number N --write",
-  "fields": {}
+  "name": "drug",
+  "title": "Препарат",
+  "titleLabel": "Назва препарату",
+  "fields": {
+    "manufacturer": {
+      "role": "text",
+      "type": "string",
+      "required": true,
+      "minLength": 2,
+      "maxLength": 80,
+      "label": "Виробник",
+      "search": true
+    },
+    "price": {
+      "role": "number",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 20000,
+      "label": "Ціна, грн"
+    },
+    "expiresAt": {
+      "role": "date",
+      "type": "date",
+      "required": true,
+      "label": "Придатний до"
+    },
+    "form": {
+      "role": "enum",
+      "type": "string",
+      "required": true,
+      "enum": [
+        "tablet",
+        "syrup",
+        "ointment",
+        "injection"
+      ],
+      "labels": {
+        "tablet": "Таблетки",
+        "syrup": "Сироп",
+        "ointment": "Мазь",
+        "injection": "Ін’єкції"
+      },
+      "label": "Форма випуску"
+    },
+    "prescription": {
+      "role": "bool",
+      "type": "boolean",
+      "required": true,
+      "label": "За рецептом"
+    }
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "number": 7,
+  "surname": "PETRENKO",
+  "S": 104,
+  "domain": "Аптека",
+  "entity": "Препарат",
+  "rule": {
+    "number": 1,
+    "id": "unique-title",
+    "server": 409,
+    "text": "Назва запису («Назва препарату») унікальна в каталозі без урахування регістру і пробілів по краях; повтор – помилка; сервер (ПЗ 4) відповідає 409 Conflict.",
+    "fields": {
+      "title": "title",
+      "text": "manufacturer",
+      "number": "price",
+      "date": "expiresAt",
+      "enum": "form",
+      "bool": "prescription"
+    }
+  }
+}

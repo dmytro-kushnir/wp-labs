@@ -1,0 +1,62 @@
+{
+  "valid": {
+    "title": "Перевірка контракту",
+    "manufacturer": "Приклад значення",
+    "price": 1,
+    "expiresAt": "2027-01-11",
+    "form": "injection",
+    "prescription": false
+  },
+  "update": {
+    "title": "Перевірка контракту",
+    "manufacturer": "Приклад значення",
+    "price": 1.5,
+    "expiresAt": "2027-01-11",
+    "form": "injection",
+    "prescription": true
+  },
+  "invalid": {
+    "body": {
+      "title": "",
+      "manufacturer": "",
+      "price": 0.5,
+      "expiresAt": "2027-02-30",
+      "form": "немає-такого",
+      "prescription": "так"
+    },
+    "fields": [
+      "title",
+      "manufacturer",
+      "price",
+      "expiresAt",
+      "form",
+      "prescription"
+    ]
+  },
+  "filter": {
+    "field": "form",
+    "value": "injection"
+  },
+  "rule": {
+    "description": "Правило № 1",
+    "setup": [
+      {
+        "title": "Унікальна назва",
+        "manufacturer": "Приклад значення",
+        "price": 1,
+        "expiresAt": "2027-01-11",
+        "form": "injection",
+        "prescription": false
+      }
+    ],
+    "violation": {
+      "title": "  УНІКАЛЬНА НАЗВА ",
+      "manufacturer": "Приклад значення",
+      "price": 1,
+      "expiresAt": "2027-01-11",
+      "form": "injection",
+      "prescription": false
+    },
+    "status": 409
+  }
+}

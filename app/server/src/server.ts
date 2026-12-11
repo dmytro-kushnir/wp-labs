@@ -21,7 +21,8 @@ if (repo.count() === 0) {
   }
 }
 
-const server = createApp({ db, corsOrigin: config.corsOrigin }).listen(config.port, config.host, () => {
+const server = createApp({ db, corsOrigin: config.corsOrigin }).listen(config.port, config.host, (error?: Error) => {
+  if (error) return;   // Express 5 викликає цю функцію і при помилці запуску – її обробляє server.on('error') нижче
   console.log(`API: http://localhost:${config.port}/api/items   документація: http://localhost:${config.port}/docs`);
   console.log(`База даних: ${config.dbPath}; дозволене джерело CORS: ${config.corsOrigin}. Зупинити – Ctrl+C`);
 });
