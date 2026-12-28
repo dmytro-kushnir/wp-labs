@@ -20,7 +20,7 @@
 ```
 app/                  ваш застосунок – працюєте лише тут (README.md у цьому каталозі – чекліст і звіт)
 demo/                 зразок «Бібліотека»: приклади з посібника, читайте, але не копіюйте без адаптації
-tools/                сервер сторінок, mock-сервер API, генератор варіанту, контрактні тести, імітатор пристрою
+tools/                сервер сторінок, mock-сервер API, генератор варіанту, контрактні тести, імітатор пристрою, картки захисту
 Dockerfile, compose.yaml, docker/   контейнери сервера API і вебсервера Nginx (ПЗ 6)
 contract/             openapi.yaml – контракт API; postman/ – контрактні тести (колекція генерується build-collection.mjs)
 tests/                тести інструментів курсу
@@ -87,6 +87,7 @@ wokwi/iot-node/       приклад вузла IoT для симулятора 
 | `docker compose up --build` | застосунок у контейнерах (ПЗ 6): http://localhost:8080; секрети – у `.env` (зразок `.env.example`) |
 | `npm run demo:client`, `APP=demo docker compose -p wp-demo up --build` | клієнт React і контейнери демонстраційного застосунку |
 | `npm run demo:xss`, `npm run demo:xss:csp` | навчальна сторінка з вразливістю XSS без CSP (порт 5182) і з CSP (порт 5183) |
+| `node tools/defense.mjs --pz 4 --all` | картки зміни для захисту ПЗ 4 з полями вашого варіанту: на захисті одну з них виконують за 5–10 хвилин (підрозділ А.5 посібника) |
 | `npm run demo:dev`, `npm run demo:mock`, `npm run demo:server` | зразок «Бібліотека»: сторінка http://localhost:5181, API (mock або сервер ПЗ 4) на порту 3001 |
 
 ### Сторінка з даними на сервері (з ПЗ 3)
@@ -138,4 +139,5 @@ wokwi/iot-node/       приклад вузла IoT для симулятора 
 node tools/variant.mjs PETRENKO --number 7   # варіант студента
 node tools/variant.mjs --list group.txt      # таблиця на групу: у файлі рядки «номер ПРІЗВИЩЕ»
 npm run check                                # тести інструментів і демо, перевірка типів
+node tools/defense.mjs --pz 4                # випадкова картка зміни для захисту (у репозиторії студента; --seed N – відтворювано)
 ```
