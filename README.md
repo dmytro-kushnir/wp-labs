@@ -84,7 +84,7 @@ wokwi/iot-node/       приклад вузла IoT для симулятора 
 | `npm run contract` | контрактні тести власного сервера (ПЗ 4); `npm run contract -- --mock` – перевірка `app/fixtures.json` на mock-сервері; `npm run contract -- --auth` – з перевірками входу і ролей (ПЗ 5) |
 | `node tools/device.mjs --simulate 5 --key wp_…` | імітатор пристрою IoT (ПЗ 5); `--replay лог.txt` – показники з логу Serial Monitor Wokwi (каталог `wokwi/`) |
 | `npm run client`, `npm run build` | клієнт React `app/client` (ПЗ 6): http://localhost:5185, збирання в `app/client/dist` |
-| `docker compose up --build` | застосунок у контейнерах (ПЗ 6): http://localhost:8080; секрети – у `.env` (зразок `.env.example`) |
+| `docker compose up --build` | застосунок у контейнерах (ПЗ 6): http://localhost:8080; секрети – у `.env` (зразок `.env.example`), там же `WEB_PORT=8180`, якщо порт 8080 зайнятий |
 | `npm run demo:client`, `APP=demo docker compose -p wp-demo up --build` | клієнт React і контейнери демонстраційного застосунку |
 | `npm run demo:xss`, `npm run demo:xss:csp` | навчальна сторінка з вразливістю XSS без CSP (порт 5182) і з CSP (порт 5183) |
 | `node tools/defense.mjs --pz 4 --all` | картки зміни для захисту ПЗ 4 з полями вашого варіанту: на захисті одну з них виконують за 5–10 хвилин (підрозділ А.5 посібника) |

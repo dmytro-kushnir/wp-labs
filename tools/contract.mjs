@@ -6,8 +6,12 @@
 // npm run contract -- --mock       – mock-сервер з app/entity.json (перевірити fixtures.json ще до написання сервера)
 // npm run contract -- --auth       – з перевірками автентифікації та ролей (ПЗ 5)
 // npm run demo:contract            – демонстраційний сервер «Бібліотека»
-// npm run contract -- --command "python -m uvicorn main:app --app-dir app/server-py --port {port}"
-//                                  – сервер іншою мовою (FastAPI тощо): {port} замінюється вільним портом
+// npm run contract -- --command "app/server-py/.venv/bin/python -m uvicorn main:app --app-dir app/server-py --port {port}"
+//                                  – сервер іншою мовою (FastAPI тощо): {port} замінюється вільним портом; у Windows –
+//                                    app\server-py\.venv\Scripts\python, у CI після actions/setup-python – просто python.
+//                                  Сервер має слухати 127.0.0.1:{port}, відповідати на GET /api/health до 15 с і читати
+//                                  змінні DB_PATH (":memory:"), JWT_SECRET, ADMIN_EMAIL і ADMIN_PASSWORD (адміністратор
+//                                  створюється під час запуску; потрібен для --auth).
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';

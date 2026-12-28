@@ -1,7 +1,7 @@
 // @ts-check
 // Точка входу сторінки каталогу (практичні завдання № 2–3): стан фільтрів, події, виклики сховища.
-//   http://localhost:5173/                              – дані в localStorage (ПЗ 2)
-//   http://localhost:5173/?api=http://localhost:3000    – дані на сервері (ПЗ 3: mock, ПЗ 4: власний API)
+//   http://localhost:5181/                              – дані в localStorage (ПЗ 2)
+//   http://localhost:5181/?api=http://localhost:3001    – дані на сервері (ПЗ 3: mock, ПЗ 4: власний API)
 import seed from '../../data/items.json' with { type: 'json' };
 import { foundSummary } from '../domain/format.js';
 import { validateBook } from '../domain/validate.js';

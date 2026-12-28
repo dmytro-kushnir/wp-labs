@@ -408,7 +408,8 @@
               "// решту підготовчих записів (правило № 8 потребує трьох) надсилаємо з тестового скрипту",
               "for (const body of pm.iterationData.get('rule').setup.slice(1)) {",
               "  pm.sendRequest({ url: pm.environment.get('baseUrl') + '/api/items', method: 'POST',",
-              "    header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: JSON.stringify(body) } },",
+              "    header: { 'Content-Type': 'application/json', ...(pm.collectionVariables.get('authHeader') ? { Authorization: pm.collectionVariables.get('authHeader') } : {}) },",
+              "    body: { mode: 'raw', raw: JSON.stringify(body) } },",
               "    (err, res) => pm.test(`підготовчий запис «${body.title}» (201)`, () => pm.expect(res.code).to.eql(201)));",
               "}"
             ]

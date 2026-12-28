@@ -24,6 +24,7 @@ WORKDIR /srv
 COPY package.json package-lock.json .npmrc ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY contract ./contract
+COPY ${APP}/*.json ./${APP}/
 COPY ${APP}/src ./${APP}/src
 COPY ${APP}/data ./${APP}/data
 COPY ${APP}/server/src ./${APP}/server/src

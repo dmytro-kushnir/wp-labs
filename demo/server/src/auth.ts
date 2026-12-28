@@ -66,7 +66,10 @@ export type Tokens = ReturnType<typeof createTokens>;
  * Визначає користувача запиту за заголовком Authorization: Bearer <JWT> або X-API-Key: <ключ пристрою>
  * і зберігає його в res.locals.user. Запит без облікових даних проходить далі анонімно.
  */
-export function authenticate(tokens: Tokens, findApiKey: (hash: string) => { id: number; name: string } | undefined): RequestHandler {
+export function authenticate(
+  tokens: Tokens,
+  findApiKey: (hash: string) => { id: number; name: string } | undefined = () => undefined,   // ключі пристроїв – лише IoT-варіант
+): RequestHandler {
   return async (req, res, next) => {
     try {
       const header = req.get('authorization') ?? '';

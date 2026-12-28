@@ -18,6 +18,12 @@ jobs:
       # - run: npm run contract -- --auth          # ПЗ 5: замість попереднього кроку
       # - run: npm run build                       # ПЗ 6: збирання клієнта React
       # - run: docker build --target api .         # ПЗ 6: образ сервера
+      # самостійна робота, модуль 1 (сервер на Python):
+      # - uses: actions/setup-python@v6
+      #   with: { python-version: '3.13', cache: pip }
+      # - run: pip install -r app/server-py/requirements.txt
+      # - run: python -m pytest app/server-py/tests
+      # - run: npm run contract -- --auth --command "python -m uvicorn main:app --app-dir app/server-py --port {port}"
       # перевірки репозиторію курсу (у репозиторіях студентів пропускаються)
       - if: github.repository == 'dmytro-kushnir/wp-labs'
         run: npm run check

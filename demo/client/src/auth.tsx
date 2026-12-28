@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Клієнт API створюється один раз; актуальний токен він читає через ref, а не з замикання першого рендеру.
   const tokenRef = useRef(session?.token);
   tokenRef.current = session?.token;
-  const client = useMemo(() => createApiClient(window.location.origin, { getToken: () => tokenRef.current }), []);
+  const client = useMemo(() => createApiClient(import.meta.env.VITE_API_URL ?? window.location.origin, { getToken: () => tokenRef.current }), []);
   const store = useMemo(() => createHttpStore(client), [client]);
 
   useEffect(() => {

@@ -58,6 +58,14 @@ test('fixtures.json: для всіх 30 варіантів і 8 правил д�
       assert.deepEqual(validateInput(entity, fx.invalid.body).map((e) => e.field).sort(), [...fx.invalid.fields].sort(), where);
       assert.ok(entity.fields[fx.filter.field].enum.includes(fx.filter.value), where);
       assert.equal(new Set(fx.rule.setup.map((b) => b.title)).size, fx.rule.setup.length, where);   // назви підготовчих записів різні
+      if (fx.rule.status === 409 && fx.rule.setup.length > 1) {
+        // правило № 8: стартовий запис і запис valid не мають займати ліміт підготовчих записів
+        const d = describeVariant(v.n, name).rule.fields.date;
+        for (const body of [...fx.rule.setup, fx.rule.violation]) {
+          assert.notEqual(body[d], fx.valid[d], `${where}: дата правила № 8 збігається з valid`);
+          assert.notEqual(body[d], firstRecord(v.n, name)[d], `${where}: дата правила № 8 збігається зі стартовим записом`);
+        }
+      }
     }
   }
 });

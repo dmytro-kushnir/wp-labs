@@ -25,7 +25,7 @@ export const RULES = [
   { id: 'bool-requires-words', server: 400, text: 'Якщо «{B}» = так, поле «{T}» має містити щонайменше два слова.' },
   { id: 'title-format', server: 400, text: 'Назва запису («{title}») починається з великої літери, не починається з цифри і не містить двох пробілів поспіль.' },
   { id: 'forbidden-combo', server: 400, text: 'Заборонено поєднання «{E}» = «{E0}» і «{B}» = так.' },
-  { id: 'normalize-text', server: 200, text: 'Значення «{T}» нормалізується перед збереженням: пробіли по краях і повторні пробіли прибираються, перша літера – велика; сервер (ПЗ 4) повертає нормалізоване значення.' },
+  { id: 'normalize-text', server: 201, text: 'Значення «{T}» нормалізується перед збереженням: пробіли по краях і повторні пробіли прибираються, перша літера – велика; сервер (ПЗ 4) повертає нормалізоване значення.' },
   { id: 'limit-per-date', server: 409, text: 'Не більше 3 записів з однаковим значенням «{E}» на одну дату «{D}»; четвертий – помилка; сервер (ПЗ 4) відповідає 409 Conflict.' },
 ];
 
@@ -99,14 +99,19 @@ export function firstRecord(number, surname) {
   return item;
 }
 
-/** Найближчий робочий день через ~місяць і найближча субота (для правил № 2 і № 3), РРРР-ММ-ДД за місцевим часом. */
+/**
+ * Найближчий робочий день через ~місяць, найближча субота (для правил № 2 і № 3) і робочий день на тиждень пізніше
+ * (для правила № 8: інша дата, ніж у першого запису app/data/items.json і запису valid), РРРР-ММ-ДД за місцевим часом.
+ */
 function sampleDates() {
   const weekday = new Date();
   weekday.setMonth(weekday.getMonth() + 1);
   while (weekday.getDay() === 0 || weekday.getDay() === 6) weekday.setDate(weekday.getDate() + 1);
   const saturday = new Date(weekday);
   while (saturday.getDay() !== 6) saturday.setDate(saturday.getDate() + 1);
-  return { weekday: localIsoDate(weekday), saturday: localIsoDate(saturday) };
+  const nextWeek = new Date(weekday);
+  nextWeek.setDate(nextWeek.getDate() + 7);
+  return { weekday: localIsoDate(weekday), saturday: localIsoDate(saturday), nextWeek: localIsoDate(nextWeek) };
 }
 
 /**
@@ -118,7 +123,7 @@ export function fixturesOf(number, surname) {
   const d = describeVariant(number, surname);
   const k = d.rule.fields;
   const f = Object.fromEntries(['text', 'number', 'date', 'enum', 'bool'].map((r) => [r, byRole(v, r)]));
-  const { weekday, saturday } = sampleDates();
+  const { weekday, saturday, nextWeek } = sampleDates();
   const record = (title, extra = {}) => ({
     title, [k.text]: 'Приклад значення', [k.number]: f.number.min, [k.date]: weekday, [k.enum]: f.enum.enum.at(-1), [k.bool]: false, ...extra,
   });
@@ -132,13 +137,13 @@ export function fixturesOf(number, surname) {
     'title-format': { setup: [record(setupTitle)], violation: record('2 запис з цифри'), status: 400 },
     'forbidden-combo': { setup: [record(setupTitle)], violation: record('Заборонене поєднання', { [k.enum]: f.enum.enum[0], [k.bool]: true }), status: 400 },
     'normalize-text': { setup: [record(setupTitle)], violation: record('Нормалізація', { [k.text]: '  приклад   значення ' }), status: 201, expect: { [k.text]: 'Приклад значення' } },
-    'limit-per-date': { setup: [1, 2, 3].map((i) => record(`Ліміт на дату ${i}`)), violation: record('Ліміт на дату 4'), status: 409 },
+    'limit-per-date': { setup: [1, 2, 3].map((i) => record(`Ліміт на дату ${i}`, { [k.date]: nextWeek })), violation: record('Ліміт на дату 4', { [k.date]: nextWeek }), status: 409 },
   };
   return {
     valid: record('Перевірка контракту'),
     update: record('Перевірка контракту', { [k.number]: f.number.min + step, [k.bool]: true }),
     invalid: {
-      body: { title: '', [k.text]: '', [k.number]: f.number.min - step, [k.date]: '2027-02-30', [k.enum]: 'немає-такого', [k.bool]: 'так' },
+      body: { title: '', [k.text]: '', [k.number]: String(f.number.min), [k.date]: '2027-02-30', [k.enum]: 'немає-такого', [k.bool]: 'так' },   // число рядком – помилка навіть у межах
       fields: ['title', k.text, k.number, k.date, k.enum, k.bool],
     },
     filter: { field: k.enum, value: f.enum.enum.at(-1) },
