@@ -42,15 +42,17 @@ export function newApiKey(): { key: string; hash: string } {
 export const hashApiKey = (key: string) => createHash('sha256').update(key).digest('hex');
 
 // ---------------------------------------------------------------- токени JWT
-export function createTokens(secret: string, ttl = '1h') {
+export function createTokens(secret: string, ttlSeconds = 3600) {
   const key = new TextEncoder().encode(secret);
   return {
+    /** Строк дії токена в секундах – його ж повертає вхід у полі expiresIn. */
+    ttlSeconds,
     /** Підписаний токен HS256 з ідентифікатором (sub), роллю і строком дії. */
     issue: (user: AuthUser) => new SignJWT({ email: user.email, role: user.role })
       .setProtectedHeader({ alg: 'HS256' })
       .setSubject(String(user.id))
       .setIssuedAt()
-      .setExpirationTime(ttl)
+      .setExpirationTime(`${ttlSeconds}s`)
       .sign(key),
     /** Перевірка підпису і строку дії; дозволено лише алгоритм HS256 (захист від підміни алгоритму). */
     verify: async (token: string): Promise<AuthUser> => {

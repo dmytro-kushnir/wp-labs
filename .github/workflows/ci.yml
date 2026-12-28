@@ -24,6 +24,8 @@ jobs:
       # - run: pip install -r app/server-py/requirements.txt
       # - run: python -m pytest app/server-py/tests
       # - run: npm run contract -- --auth --command "python -m uvicorn main:app --app-dir app/server-py --port {port}"
+      # самостійна робота, модулі 2–8: окремий крок з командою тестів модуля, наприклад
+      # - run: npm --prefix app/client-vue ci && npm --prefix app/client-vue test
       # перевірки репозиторію курсу (у репозиторіях студентів пропускаються)
       - if: github.repository == 'dmytro-kushnir/wp-labs'
         run: npm run check

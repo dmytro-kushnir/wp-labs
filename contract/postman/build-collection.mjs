@@ -85,6 +85,11 @@ const items = [
       `const { field, value } = ${data}.filter;`,
       "pm.variables.set('filterField', field);",
       "pm.variables.set('filterValue', String(value));",
+      "// запис з потрібним значенням створюємо тут: база контрактного сервера порожня (SEED=0)",
+      `const body = { ...${data}.valid, title: 'Запис для перевірки фільтра', [field]: value };`,
+      "pm.sendRequest({ url: pm.environment.get('baseUrl') + '/api/items', method: 'POST',",
+      "  header: { 'Content-Type': 'application/json', ...(pm.collectionVariables.get('authHeader') ? { Authorization: pm.collectionVariables.get('authHeader') } : {}) },",
+      "  body: { mode: 'raw', raw: JSON.stringify(body) } }, () => {});",
     ],
     test: [
       "pm.test('200 і всі записи відповідають фільтру', () => {",

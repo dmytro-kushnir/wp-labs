@@ -47,6 +47,11 @@ export function openDatabase(path: string): DatabaseSync {
   const db = new DatabaseSync(path);
   db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   const { user_version: version } = db.prepare('PRAGMA user_version').get() as { user_version: number };
+  if (version > MIGRATIONS.length) {
+    db.close();
+    throw new Error(`Схема бази ${path} новіша за міграції в коді (${version} > ${MIGRATIONS.length}) – мабуть, міграцію видалили після запуску. `
+      + 'Видаліть файл бази (його буде створено заново з початковими даними) або поверніть міграцію.');
+  }
   for (let i = version; i < MIGRATIONS.length; i++) {
     db.exec('BEGIN');
     db.exec(MIGRATIONS[i]);

@@ -12,8 +12,9 @@ const config = loadConfig();
 const db = openDatabase(config.dbPath);
 
 // Перший запуск: порожню базу заповнюємо початковими даними каталогу.
+// SEED=0 (його задає npm run contract) – база лишається порожньою, щоб дані не заважали контрактним тестам.
 const repo = createRepository(db);
-if (repo.count() === 0) {
+if (process.env.SEED !== '0' && repo.count() === 0) {
   const seed = JSON.parse(readFileSync(new URL('../../data/items.json', import.meta.url), 'utf8')) as unknown[];
   for (const item of seed) repo.create(BookInput.parse(item));
   console.log(`База даних: створено записів – ${seed.length} (data/items.json)`);

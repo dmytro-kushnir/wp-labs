@@ -5,7 +5,9 @@
 //   node tools/device.mjs --simulate 5 --key wp_...      – 5 випадкових показників за шаблоном app/fixtures.json
 //   node tools/device.mjs --replay wokwi-log.txt --key …  – записи з логу Serial Monitor (Wokwi або плата):
 //                                                          кожен рядок з об’єктом JSON – один запит POST
-// Параметри: --url (типово http://localhost:3000), --interval мс між запитами (типово 1000), --fixtures, --entity.
+// Параметри: --url (типово http://localhost:3000), --path (типово /api/items; для окремої сутності вимірювань у модулі 7
+// самостійної роботи – наприклад /api/measurements разом з її --fixtures і --entity), --interval мс між запитами
+// (типово 1000), --fixtures, --entity.
 // Ключ можна передати змінною середовища DEVICE_KEY.
 import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +43,7 @@ if (isMain) {
   const { values } = parseCli({
     options: {
       url: { type: 'string', default: 'http://localhost:3000' },
+      path: { type: 'string', default: '/api/items' },
       key: { type: 'string', default: process.env.DEVICE_KEY ?? '' },
       simulate: { type: 'string' },
       replay: { type: 'string' },
@@ -64,7 +67,7 @@ if (isMain) {
   let ok = 0;
   for (const [i, record] of records.entries()) {
     try {
-      const res = await fetch(new URL('/api/items', values.url), {
+      const res = await fetch(new URL(values.path, values.url), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-API-Key': values.key },
         body: JSON.stringify(record),

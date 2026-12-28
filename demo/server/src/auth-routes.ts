@@ -45,7 +45,7 @@ export function authRouter(users: Users, tokens: Tokens, limiter: ReturnType<typ
     }
     limiter.reset(key);
     const user: AuthUser = { id: row.id, email: row.email, role: row.role };
-    res.json({ token: await tokens.issue(user), tokenType: 'Bearer', expiresIn: 3600, user });
+    res.json({ token: await tokens.issue(user), tokenType: 'Bearer', expiresIn: tokens.ttlSeconds, user });
   });
 
   router.get('/me', requireRole('user', 'admin'), (_req, res) => {

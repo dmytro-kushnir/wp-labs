@@ -10,8 +10,9 @@
 //                                  – сервер іншою мовою (FastAPI тощо): {port} замінюється вільним портом; у Windows –
 //                                    app\server-py\.venv\Scripts\python, у CI після actions/setup-python – просто python.
 //                                  Сервер має слухати 127.0.0.1:{port}, відповідати на GET /api/health до 15 с і читати
-//                                  змінні DB_PATH (":memory:"), JWT_SECRET, ADMIN_EMAIL і ADMIN_PASSWORD (адміністратор
-//                                  створюється під час запуску; потрібен для --auth).
+//                                  змінні DB_PATH (":memory:"), SEED ("0" – не заповнювати базу початковими даними),
+//                                  JWT_SECRET, ADMIN_EMAIL і ADMIN_PASSWORD (адміністратор створюється під час запуску;
+//                                  потрібен для --auth).
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:net';
@@ -49,7 +50,7 @@ const args = values.mock
   : [values.server];
 // --auth (ПЗ 5): одноразовий обліковий запис адміністратора для цього запуску
 const admin = { email: 'contract-admin@example.com', password: `pw-${Math.random().toString(36).slice(2)}-${Date.now()}` };
-const env = { ...process.env, PORT: String(port), DB_PATH: ':memory:', ADMIN_EMAIL: admin.email, ADMIN_PASSWORD: admin.password, JWT_SECRET: `contract-${Math.random().toString(36).slice(2)}-secret-0123456789` };
+const env = { ...process.env, PORT: String(port), DB_PATH: ':memory:', SEED: '0', ADMIN_EMAIL: admin.email, ADMIN_PASSWORD: admin.password, JWT_SECRET: `contract-${Math.random().toString(36).slice(2)}-secret-0123456789` };
 const server = values.command
   // окрема група процесів (крім Windows), щоб зупинити і оболонку, і запущений нею сервер
   ? spawn(values.command.replaceAll('{port}', String(port)), { shell: true, detached: process.platform !== 'win32', env, stdio: ['ignore', 'pipe', 'inherit'] })

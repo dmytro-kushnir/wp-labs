@@ -10,7 +10,7 @@
   },
   "scripts": {
     "variant": "node tools/variant.mjs",
-    "test": "node tools/check-node.mjs && node --test \"app/**/*.test.js\" \"app/**/*.test.ts\"",
+    "test": "node tools/check-node.mjs && node --test \"app/tests/**/*.test.js\" \"app/tests/**/*.test.ts\" \"app/server/**/*.test.ts\"",
     "dev": "node tools/serve.mjs --root app --port 5180",
     "mock": "node tools/mock-server.mjs --entity app/entity.json --data app/data/items.json --port 3000",
     "typecheck": "tsc -p app/jsconfig.json && tsc -p app/server/tsconfig.json && tsc -p app/client/tsconfig.json",
